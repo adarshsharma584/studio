@@ -3,15 +3,19 @@
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { Star, Clock, ShieldCheck, MapPin, Scissors, Calendar, ChevronLeft } from "lucide-react"
+import { Star, Clock, ShieldCheck, Calendar, ChevronLeft, Scissors } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { useParams } from "next/navigation"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function ServiceDetailPage() {
   const { id } = useParams()
   
-  // Mock detailed service data
+  const facialImg = PlaceHolderImages.find(img => img.id === "service-facial")
+  const galleryImages = PlaceHolderImages.filter(img => img.id.startsWith("gallery-"))
+
+  // Mock detailed service data using placeholders
   const service = {
     id: id,
     name: "Luxury Hydrafacial Ritual",
@@ -20,7 +24,8 @@ export default function ServiceDetailPage() {
     rating: 4.9,
     reviews: 124,
     duration: "60 min",
-    image: "https://picsum.photos/seed/groomglow-facial/800/600",
+    image: facialImg?.imageUrl || "",
+    imageHint: facialImg?.imageHint || "facial",
     description: "Our signature multi-step treatment that cleanses, evenly exfoliates and extracts to remove impurities and dead skin cells while at the same time replenishing vital nutrients including Antioxidants, Peptides and Hyaluronic Acid. This treatment is recommended for all skin types and delivers immediate results.",
     highlights: ["Deep Cleansing", "Infusion of Serums", "Pore Extraction", "Lymphatic Drainage"],
     includes: ["Face Cleansing", "Gentle Exfoliation", "Pore Extraction", "Hydration Mask", "Neck Massage"]
@@ -36,18 +41,22 @@ export default function ServiceDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Left Column: Image */}
         <div className="flex flex-col gap-4">
-          <div className="relative h-[400px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl">
-            <Image 
-              src={service.image} 
-              alt={service.name} 
-              fill 
-              className="object-cover" 
-            />
+          <div className="relative h-[400px] md:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl bg-muted">
+            {service.image && (
+              <Image 
+                src={service.image} 
+                alt={service.name} 
+                fill 
+                className="object-cover"
+                data-ai-hint={service.imageHint}
+                priority
+              />
+            )}
           </div>
           <div className="grid grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="relative h-24 rounded-xl overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
-                <Image src={`https://picsum.photos/seed/groom-${i}/200/200`} alt="Gallery" fill className="object-cover" />
+            {galleryImages.map((img, i) => (
+              <div key={i} className="relative h-24 rounded-xl overflow-hidden cursor-pointer hover:opacity-80 transition-opacity bg-muted">
+                <Image src={img.imageUrl} alt="Gallery" fill className="object-cover" data-ai-hint={img.imageHint} />
               </div>
             ))}
           </div>

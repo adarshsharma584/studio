@@ -31,10 +31,46 @@
       "imageHint": "facial skincare"
     },
     {
+      "id": "service-beard",
+      "description": "Expert beard grooming",
+      "imageUrl": "https://picsum.photos/seed/groomglow-beard/400/300",
+      "imageHint": "beard grooming"
+    },
+    {
+      "id": "service-scrub",
+      "description": "Detox body scrub",
+      "imageUrl": "https://picsum.photos/seed/groomglow-scrub/400/300",
+      "imageHint": "body scrub"
+    },
+    {
       "id": "avatar-beautician",
       "description": "Professional beautician portrait",
       "imageUrl": "https://picsum.photos/seed/beautician-1/200/200",
       "imageHint": "beautician portrait"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Service detail gallery 1",
+      "imageUrl": "https://picsum.photos/seed/groom-1/400/400",
+      "imageHint": "salon service"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Service detail gallery 2",
+      "imageUrl": "https://picsum.photos/seed/groom-2/400/400",
+      "imageHint": "salon service"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Service detail gallery 3",
+      "imageUrl": "https://picsum.photos/seed/groom-3/400/400",
+      "imageHint": "salon service"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Service detail gallery 4",
+      "imageUrl": "https://picsum.photos/seed/groom-4/400/400",
+      "imageHint": "salon service"
     }
   ]
 }

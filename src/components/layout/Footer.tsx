@@ -5,10 +5,10 @@ import Link from "next/link"
 import { Scissors, Instagram, Twitter, Facebook } from "lucide-react"
 
 export function Footer() {
-  const [year, setYear] = useState<number | null>(null)
+  const [year, setYear] = useState<string>("")
 
   useEffect(() => {
-    setYear(new Date().getFullYear())
+    setYear(new Date().getFullYear().toString())
   }, [])
 
   return (
@@ -56,7 +56,8 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-xs text-muted-foreground">
-        &copy; {year} GroomGlow. All rights reserved.
+        {year && <span>&copy; {year} GroomGlow. All rights reserved.</span>}
+        {!year && <span>&copy; GroomGlow. All rights reserved.</span>}
       </div>
     </footer>
   )

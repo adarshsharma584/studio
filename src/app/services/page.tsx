@@ -6,77 +6,90 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Star, Clock, MapPin, Search, Filter } from "lucide-react"
+import { Star, Clock, Search } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
-const SERVICES = [
-  {
-    id: "1",
-    name: "Classic Men's Haircut",
-    category: "hair",
-    price: 35,
-    rating: 4.8,
-    duration: "45 min",
-    image: "https://picsum.photos/seed/groomglow-hair/400/300",
-    description: "Precision cut tailored to your face shape and hair type."
-  },
-  {
-    id: "2",
-    name: "Luxury HydraFacial",
-    category: "skin",
-    price: 85,
-    rating: 4.9,
-    duration: "60 min",
-    image: "https://picsum.photos/seed/groomglow-facial/400/300",
-    description: "Multi-step treatment that cleanses, exfoliates, and hydrates."
-  },
-  {
-    id: "3",
-    name: "Deep Tissue Massage",
-    category: "spa",
-    price: 70,
-    rating: 4.7,
-    duration: "90 min",
-    image: "https://picsum.photos/seed/groomglow-massage/400/300",
-    description: "Focused pressure to release chronic muscle tension."
-  },
-  {
-    id: "4",
-    name: "Bridal Makeup Ritual",
-    category: "makeup",
-    price: 150,
-    rating: 5.0,
-    duration: "120 min",
-    image: "https://picsum.photos/seed/groomglow-bridal/400/300",
-    description: "Complete elegant transformation for your special day."
-  },
-  {
-    id: "5",
-    name: "Beard Grooming & Styling",
-    category: "hair",
-    price: 25,
-    rating: 4.6,
-    duration: "30 min",
-    image: "https://picsum.photos/seed/groomglow-beard/400/300",
-    description: "Full beard shape up with hot towel finish."
-  },
-  {
-    id: "6",
-    name: "Detox Body Scrub",
-    category: "skin",
-    price: 60,
-    rating: 4.5,
-    duration: "45 min",
-    image: "https://picsum.photos/seed/groomglow-scrub/400/300",
-    description: "Exfoliating sea salt scrub for glowing skin."
-  }
-]
-
 export default function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
+
+  const haircutImg = PlaceHolderImages.find(img => img.id === "service-haircut")
+  const facialImg = PlaceHolderImages.find(img => img.id === "service-facial")
+  const massageImg = PlaceHolderImages.find(img => img.id === "service-massage")
+  const bridalImg = PlaceHolderImages.find(img => img.id === "service-bridal")
+  const beardImg = PlaceHolderImages.find(img => img.id === "service-beard")
+  const scrubImg = PlaceHolderImages.find(img => img.id === "service-scrub")
+
+  const SERVICES = [
+    {
+      id: "1",
+      name: "Classic Men's Haircut",
+      category: "hair",
+      price: 35,
+      rating: 4.8,
+      duration: "45 min",
+      image: haircutImg?.imageUrl || "",
+      imageHint: haircutImg?.imageHint || "haircut",
+      description: "Precision cut tailored to your face shape and hair type."
+    },
+    {
+      id: "2",
+      name: "Luxury HydraFacial",
+      category: "skin",
+      price: 85,
+      rating: 4.9,
+      duration: "60 min",
+      image: facialImg?.imageUrl || "",
+      imageHint: facialImg?.imageHint || "facial",
+      description: "Multi-step treatment that cleanses, exfoliates, and hydrates."
+    },
+    {
+      id: "3",
+      name: "Deep Tissue Massage",
+      category: "spa",
+      price: 70,
+      rating: 4.7,
+      duration: "90 min",
+      image: massageImg?.imageUrl || "",
+      imageHint: massageImg?.imageHint || "massage",
+      description: "Focused pressure to release chronic muscle tension."
+    },
+    {
+      id: "4",
+      name: "Bridal Makeup Ritual",
+      category: "makeup",
+      price: 150,
+      rating: 5.0,
+      duration: "120 min",
+      image: bridalImg?.imageUrl || "",
+      imageHint: bridalImg?.imageHint || "makeup",
+      description: "Complete elegant transformation for your special day."
+    },
+    {
+      id: "5",
+      name: "Beard Grooming & Styling",
+      category: "hair",
+      price: 25,
+      rating: 4.6,
+      duration: "30 min",
+      image: beardImg?.imageUrl || "",
+      imageHint: beardImg?.imageHint || "beard",
+      description: "Full beard shape up with hot towel finish."
+    },
+    {
+      id: "6",
+      name: "Detox Body Scrub",
+      category: "skin",
+      price: 60,
+      rating: 4.5,
+      duration: "45 min",
+      image: scrubImg?.imageUrl || "",
+      imageHint: scrubImg?.imageHint || "scrub",
+      description: "Exfoliating sea salt scrub for glowing skin."
+    }
+  ]
 
   const filteredServices = SERVICES.filter(s => {
     const matchesCategory = activeCategory === "all" || s.category === activeCategory
@@ -126,13 +139,16 @@ export default function ServicesPage() {
             transition={{ duration: 0.4, delay: idx * 0.05 }}
           >
             <Card className="group overflow-hidden border-none bg-card hover:shadow-2xl hover:shadow-primary/5 transition-all flex flex-col h-full">
-              <div className="relative h-56 w-full">
-                <Image 
-                  src={service.image} 
-                  alt={service.name} 
-                  fill 
-                  className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                />
+              <div className="relative h-56 w-full bg-muted">
+                {service.image && (
+                  <Image 
+                    src={service.image} 
+                    alt={service.name} 
+                    fill 
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    data-ai-hint={service.imageHint}
+                  />
+                )}
                 <Badge className="absolute top-4 left-4 bg-background/80 backdrop-blur-sm text-foreground hover:bg-background/90 border-none">
                   {service.category.toUpperCase()}
                 </Badge>
