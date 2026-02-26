@@ -1,40 +1,52 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-group",
-      "description": "Group of professional stylists and models",
-      "imageUrl": "https://picsum.photos/seed/groom-group/1200/1000",
-      "imageHint": "salon stylists"
+      "id": "hero-v2",
+      "description": "Professional barbers and clients in a high-end salon",
+      "imageUrl": "https://picsum.photos/seed/salon-hero-dark/1600/900",
+      "imageHint": "luxury barbershop"
     },
     {
       "id": "service-haircut",
-      "description": "Men's haircut close up",
-      "imageUrl": "https://picsum.photos/seed/haircut-1/200/200",
-      "imageHint": "haircut"
+      "description": "Classic haircut closeup",
+      "imageUrl": "https://picsum.photos/seed/haircut-dark/400/500",
+      "imageHint": "man haircut"
     },
     {
       "id": "service-beard",
-      "description": "Beard grooming session",
-      "imageUrl": "https://picsum.photos/seed/beard-1/200/200",
-      "imageHint": "beard trim"
+      "description": "Beard trim session",
+      "imageUrl": "https://picsum.photos/seed/beard-dark/400/500",
+      "imageHint": "beard grooming"
+    },
+    {
+      "id": "service-facial",
+      "description": "Premium facial treatment",
+      "imageUrl": "https://picsum.photos/seed/facial-dark/400/500",
+      "imageHint": "skincare treatment"
     },
     {
       "id": "service-massage",
       "description": "Head massage and spa",
-      "imageUrl": "https://picsum.photos/seed/massage-1/200/200",
-      "imageHint": "massage"
+      "imageUrl": "https://picsum.photos/seed/massage-dark/400/500",
+      "imageHint": "head massage"
     },
     {
-      "id": "service-facial",
-      "description": "Facial treatment",
-      "imageUrl": "https://picsum.photos/seed/facial-1/200/200",
-      "imageHint": "facial treatment"
+      "id": "service-manicure",
+      "description": "Professional manicure for men",
+      "imageUrl": "https://picsum.photos/seed/manicure-dark/400/500",
+      "imageHint": "hand grooming"
     },
     {
-      "id": "logo-icon",
-      "description": "GroomGlow Star Logo",
-      "imageUrl": "https://picsum.photos/seed/logo/40/40",
-      "imageHint": "star icon"
+      "id": "user-avatar-1",
+      "description": "Client testimonial 1",
+      "imageUrl": "https://picsum.photos/seed/user-1/100/100",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Client testimonial 2",
+      "imageUrl": "https://picsum.photos/seed/user-2/100/100",
+      "imageHint": "smiling person"
     }
   ]
 }
