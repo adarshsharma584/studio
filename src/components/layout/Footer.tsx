@@ -1,7 +1,16 @@
+"use client"
+
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Scissors, Instagram, Twitter, Facebook } from "lucide-react"
 
 export function Footer() {
+  const [year, setYear] = useState<number | null>(null)
+
+  useEffect(() => {
+    setYear(new Date().getFullYear())
+  }, [])
+
   return (
     <footer className="bg-card border-t py-12">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -47,7 +56,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} GroomGlow. All rights reserved.
+        &copy; {year} GroomGlow. All rights reserved.
       </div>
     </footer>
   )

@@ -25,13 +25,16 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={heroImg?.imageUrl || ""} 
-            alt="Premium Grooming" 
-            fill 
-            className="object-cover opacity-30 scale-105"
-            priority
-          />
+          {heroImg?.imageUrl && (
+            <Image 
+              src={heroImg.imageUrl} 
+              alt={heroImg.description || "Premium Grooming"} 
+              fill 
+              className="object-cover opacity-30 scale-105"
+              priority
+              data-ai-hint={heroImg.imageHint}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         </div>
         
@@ -92,12 +95,15 @@ export default function Home() {
               <Link href={`/services?category=${cat.id}`}>
                 <Card className="group overflow-hidden cursor-pointer border-none bg-card hover:bg-card/80 transition-all shadow-lg hover:shadow-primary/5">
                   <div className="relative h-64 w-full">
-                    <Image 
-                      src={cat.img?.imageUrl || ""} 
-                      alt={cat.name} 
-                      fill 
-                      className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                    />
+                    {cat.img?.imageUrl && (
+                      <Image 
+                        src={cat.img.imageUrl} 
+                        alt={cat.name} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                        data-ai-hint={cat.img.imageHint}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
                     <div className="absolute bottom-6 left-6 flex items-center gap-3">
                       <div className="p-3 rounded-full bg-primary text-white shadow-lg">
