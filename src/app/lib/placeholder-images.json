@@ -1,47 +1,40 @@
-
 {
   "placeholderImages": [
     {
-      "id": "hero",
-      "description": "Diverse group of people enjoying premium grooming services",
-      "imageUrl": "https://picsum.photos/seed/groomglow-hero/1200/600",
-      "imageHint": "grooming beauty"
-    },
-    {
-      "id": "salon-1",
-      "description": "Modern luxury salon interior",
-      "imageUrl": "https://picsum.photos/seed/salon-1/600/400",
-      "imageHint": "salon interior"
-    },
-    {
-      "id": "salon-2",
-      "description": "Premium barbershop with vintage chairs",
-      "imageUrl": "https://picsum.photos/seed/salon-2/600/400",
-      "imageHint": "barbershop"
-    },
-    {
-      "id": "salon-3",
-      "description": "Minimalist spa and wellness center",
-      "imageUrl": "https://picsum.photos/seed/salon-3/600/400",
-      "imageHint": "spa wellness"
+      "id": "hero-group",
+      "description": "Group of professional stylists and models",
+      "imageUrl": "https://picsum.photos/seed/groom-group/1200/1000",
+      "imageHint": "salon stylists"
     },
     {
       "id": "service-haircut",
-      "description": "Professional haircut service",
-      "imageUrl": "https://picsum.photos/seed/groomglow-hair/400/300",
-      "imageHint": "haircut styling"
+      "description": "Men's haircut close up",
+      "imageUrl": "https://picsum.photos/seed/haircut-1/200/200",
+      "imageHint": "haircut"
     },
     {
-      "id": "service-facial",
-      "description": "Rejuvenating facial treatment",
-      "imageUrl": "https://picsum.photos/seed/groomglow-facial/400/300",
-      "imageHint": "skincare facial"
+      "id": "service-beard",
+      "description": "Beard grooming session",
+      "imageUrl": "https://picsum.photos/seed/beard-1/200/200",
+      "imageHint": "beard trim"
     },
     {
       "id": "service-massage",
-      "description": "Relaxing massage therapy",
-      "imageUrl": "https://picsum.photos/seed/groomglow-massage/400/300",
-      "imageHint": "massage relaxation"
+      "description": "Head massage and spa",
+      "imageUrl": "https://picsum.photos/seed/massage-1/200/200",
+      "imageHint": "massage"
+    },
+    {
+      "id": "service-facial",
+      "description": "Facial treatment",
+      "imageUrl": "https://picsum.photos/seed/facial-1/200/200",
+      "imageHint": "facial treatment"
+    },
+    {
+      "id": "logo-icon",
+      "description": "GroomGlow Star Logo",
+      "imageUrl": "https://picsum.photos/seed/logo/40/40",
+      "imageHint": "star icon"
     }
   ]
 }

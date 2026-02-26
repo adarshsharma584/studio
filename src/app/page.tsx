@@ -3,152 +3,178 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { motion } from "framer-motion"
-import { Scissors, Star, Clock, ShieldCheck, ArrowRight, Sparkles, MapPin } from "lucide-react"
+import { Star, Play, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function Home() {
-  const heroImg = PlaceHolderImages.find(img => img.id === "hero")
-  const haircutImg = PlaceHolderImages.find(img => img.id === "service-haircut")
-  const facialImg = PlaceHolderImages.find(img => img.id === "service-facial")
-  const massageImg = PlaceHolderImages.find(img => img.id === "service-massage")
-
-  const categories = [
-    { id: "hair", name: "Haircut & Styling", img: haircutImg, icon: Scissors },
-    { id: "skin", name: "Skincare & Facials", img: facialImg, icon: Star },
-    { id: "spa", name: "Massage & Spa", img: massageImg, icon: Clock },
+  const heroImg = PlaceHolderImages.find(img => img.id === "hero-group")
+  
+  const services = [
+    { 
+      id: "hair", 
+      title: "Haircut", 
+      desc: "By Experts", 
+      rating: "4.8", 
+      reviews: "400", 
+      price: "$25.00", 
+      img: PlaceHolderImages.find(img => img.id === "service-haircut")
+    },
+    { 
+      id: "beard", 
+      title: "Beard Trim", 
+      desc: "By Pro", 
+      rating: "4.9", 
+      reviews: "100", 
+      price: "$20.00", 
+      img: PlaceHolderImages.find(img => img.id === "service-beard")
+    },
+    { 
+      id: "massage", 
+      title: "Massage", 
+      desc: "By Spa", 
+      rating: "4.7", 
+      reviews: "90", 
+      price: "$30.00", 
+      img: PlaceHolderImages.find(img => img.id === "service-massage")
+    },
+    { 
+      id: "facial", 
+      title: "Facial", 
+      desc: "By Skincare", 
+      rating: "4.9", 
+      reviews: "200", 
+      price: "$35.00", 
+      img: PlaceHolderImages.find(img => img.id === "service-facial")
+    },
   ]
 
   return (
-    <div className="flex flex-col gap-16 pb-16">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative h-[85vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {heroImg?.imageUrl && (
-            <Image 
-              src={heroImg.imageUrl} 
-              alt={heroImg.description || "Luxury Salon Experience"} 
-              fill 
-              className="object-cover opacity-30 scale-105"
-              priority
-              data-ai-hint={heroImg.imageHint}
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        </div>
-        
-        <div className="container relative z-10 px-4 text-center max-w-4xl mx-auto">
+      <section className="container mx-auto px-6 lg:px-12 pt-12 pb-24 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+          {/* Left Text content */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
+            className="z-10"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary text-sm font-semibold mb-6">
-              PREMIUM SALON EXPERIENCE
-            </span>
-            <h1 className="text-5xl md:text-7xl font-headline font-bold mb-6 tracking-tight">
-              Elite Grooming <br />
-              <span className="text-primary italic">In Our Luxury Salon</span>
+            <h1 className="text-6xl lg:text-8xl font-bold font-headline leading-[1.1] mb-8 tracking-tight">
+              Premium grooming <br />
+              & beauty services <br />
+              at our salons
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-              Book an appointment with world-class stylists and beauty experts at our state-of-the-art facilities.
+            <p className="text-xl text-muted-foreground mb-12 max-w-lg leading-relaxed">
+              Expert stylists for haircut, beard styling, facial, massage - 
+              book in minutes with certified professionals in our salons.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex items-center gap-6">
               <Link href="/services">
-                <Button size="lg" className="h-14 px-8 text-lg rounded-full font-semibold shadow-xl shadow-primary/20 bg-accent hover:bg-accent/90">
-                  Book Appointment
+                <Button size="lg" className="h-16 px-10 text-lg rounded-full font-semibold bg-[#1B4332] text-white hover:bg-[#1B4332]/90 shadow-xl">
+                  Book Now
                 </Button>
               </Link>
-              <Link href="/assistant">
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full font-semibold border-primary text-primary hover:bg-primary/10 gap-2">
-                  <Sparkles size={20} />
-                  AI Style Consultant
-                </Button>
-              </Link>
+              <button className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group">
+                <div className="w-12 h-12 rounded-full border border-border flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                  <Play size={18} fill="currentColor" />
+                </div>
+                <span className="font-semibold">Watch Film</span>
+              </button>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Featured Categories */}
-      <section className="container mx-auto px-4">
-        <div className="flex justify-between items-end mb-10">
-          <div>
-            <h2 className="text-3xl font-bold font-headline mb-2">Our Specialties</h2>
-            <p className="text-muted-foreground">Tailored treatments in a relaxing atmosphere</p>
-          </div>
-          <Link href="/services" className="text-primary hover:underline flex items-center gap-1 font-medium">
-            Browse All <ArrowRight size={16} />
-          </Link>
+          {/* Right Image content */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            className="relative h-[600px] lg:h-[800px] w-full"
+          >
+            {heroImg?.imageUrl && (
+              <Image 
+                src={heroImg.imageUrl} 
+                alt="Professional Stylists" 
+                fill 
+                className="object-contain object-right"
+                priority
+                data-ai-hint={heroImg.imageHint}
+              />
+            )}
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {categories.map((cat, idx) => (
-            <motion.div
-              key={cat.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Link href={`/services?category=${cat.id}`}>
-                <Card className="group overflow-hidden cursor-pointer border-none bg-card hover:bg-card/80 transition-all shadow-lg hover:shadow-primary/5">
-                  <div className="relative h-64 w-full">
-                    {cat.img?.imageUrl && (
-                      <Image 
-                        src={cat.img.imageUrl} 
-                        alt={cat.name} 
-                        fill 
-                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
-                        data-ai-hint={cat.img.imageHint}
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
-                    <div className="absolute bottom-6 left-6 flex items-center gap-3">
-                      <div className="p-3 rounded-full bg-primary text-white shadow-lg">
-                        <cat.icon size={20} />
-                      </div>
-                      <h3 className="text-xl font-bold text-white drop-shadow-md">{cat.name}</h3>
+        {/* Floating Cards Section */}
+        <div className="mt-[-100px] relative z-20 overflow-x-auto pb-12 scrollbar-hide">
+          <div className="flex gap-6 min-w-max px-4">
+            {services.map((service, idx) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+              >
+                <Card className="w-[280px] bg-white border-none shadow-2xl rounded-[2rem] p-6 hover:translate-y-[-10px] transition-transform duration-300">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-2xl font-bold font-headline">{service.title}</h3>
+                      <p className="text-sm text-muted-foreground">{service.desc}</p>
+                    </div>
+                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-primary/20">
+                      {service.img?.imageUrl && (
+                        <Image 
+                          src={service.img.imageUrl} 
+                          alt={service.title} 
+                          fill 
+                          className="object-cover"
+                          data-ai-hint={service.img.imageHint}
+                        />
+                      )}
                     </div>
                   </div>
-                </Card>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+                  
+                  <div className="flex items-center gap-1 text-sm font-bold mb-4">
+                    <span>{service.rating}</span>
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={14} fill="currentColor" />
+                      ))}
+                    </div>
+                    <span className="text-muted-foreground font-normal">({service.reviews})</span>
+                  </div>
 
-      {/* Why Choose Us */}
-      <section className="bg-secondary/30 py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold font-headline mb-4">The GroomGlow Standard</h2>
-            <p className="text-muted-foreground">Experience luxury where every detail is designed for your comfort and aesthetic satisfaction.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <ShieldCheck size={32} />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Sterilized Stations</h3>
-              <p className="text-muted-foreground text-sm">We maintain hospital-grade sanitation protocols for every station and tool.</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6">
-                <Star size={32} />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Award-Winning Stylists</h3>
-              <p className="text-muted-foreground text-sm">Our team consists of industry experts trained in the latest global trends.</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <MapPin size={32} />
-              </div>
-              <h3 className="text-xl font-semibold mb-3">Prime Locations</h3>
-              <p className="text-muted-foreground text-sm">Find us in the heart of the city with convenient parking and premium amenities.</p>
-            </div>
+                  <div className="flex items-center justify-between mt-6">
+                    <span className="text-xl font-bold">{service.price}</span>
+                    <Link href={`/services/${service.id}`}>
+                      <Button size="sm" variant="outline" className="rounded-full h-10 px-6 border-[#1B4332] text-[#1B4332] hover:bg-[#1B4332] hover:text-white transition-all">
+                        Book
+                      </Button>
+                    </Link>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+
+            {/* View More Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <Card className="w-[280px] bg-white border-none shadow-2xl rounded-[2rem] p-8 flex flex-col justify-center text-center group cursor-pointer h-full">
+                <h3 className="text-2xl font-bold font-headline mb-4">More Services</h3>
+                <p className="text-muted-foreground text-sm mb-8">
+                  Check out our full range of salon treatments.
+                </p>
+                <Link href="/services">
+                  <Button className="w-full h-14 rounded-full bg-[#1B4332] text-white hover:bg-[#1B4332]/90 font-bold group">
+                    View All <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>
