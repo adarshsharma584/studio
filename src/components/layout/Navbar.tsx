@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Building2, Calendar, Menu, X, Sparkles, User } from "lucide-react"
+import { Menu, X, Sparkles } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -16,6 +16,7 @@ export function Navbar() {
     { href: "/salons", label: "Salons" },
     { href: "/services", label: "Services" },
     { href: "/assistant", label: "AI Style" },
+    { href: "/bookings", label: "My Bookings" },
   ]
 
   return (
@@ -51,12 +52,9 @@ export function Navbar() {
 
         {/* Auth / Action Button */}
         <div className="hidden lg:flex items-center gap-4">
-          <button className="p-2 rounded-full hover:bg-black/5 transition-colors">
-            <X size={24} className="rotate-45" /> {/* Plus icon approximation */}
-          </button>
           <Link href="/profile">
             <Button className="rounded-full px-8 h-14 bg-white border border-border text-foreground hover:bg-black hover:text-white transition-all font-bold text-lg shadow-sm">
-              Profiles
+              Profile
             </Button>
           </Link>
         </div>

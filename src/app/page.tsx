@@ -72,9 +72,9 @@ export default function Home() {
               book in minutes with certified professionals in our salons.
             </p>
             <div className="flex items-center gap-6">
-              <Link href="/services">
+              <Link href="/salons">
                 <Button size="lg" className="h-16 px-10 text-lg rounded-full font-semibold bg-[#1B4332] text-white hover:bg-[#1B4332]/90 shadow-xl">
-                  Book Now
+                  Explore Salons
                 </Button>
               </Link>
               <button className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group">
