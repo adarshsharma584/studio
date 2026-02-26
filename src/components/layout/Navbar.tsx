@@ -1,8 +1,9 @@
+
 "use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Scissors, User, MapPin, Calendar, Menu, X, Sparkles } from "lucide-react"
+import { Scissors, User, MapPin, Calendar, Menu, X, Sparkles, Building2 } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -15,10 +16,9 @@ export function Navbar() {
   const isLoggedIn = true 
 
   const navLinks = [
-    { href: "/services", label: "Services", icon: Scissors },
-    { href: "/assistant", label: "AI Assistant", icon: Sparkles },
-    { href: "/bookings", label: "Bookings", icon: Calendar },
-    { href: "/profile", label: "Profile", icon: User },
+    { href: "/salons", label: "Salons", icon: Building2 },
+    { href: "/assistant", label: "AI Style", icon: Sparkles },
+    { href: "/bookings", label: "My Bookings", icon: Calendar },
   ]
 
   return (
@@ -49,16 +49,28 @@ export function Navbar() {
             </Link>
           ))}
           {!isLoggedIn ? (
-            <Link href="/login">
-              <Button size="sm">Login</Button>
-            </Link>
+            <div className="flex gap-2">
+              <Link href="/login">
+                <Button size="sm" variant="ghost">Login</Button>
+              </Link>
+              <Link href="/register">
+                <Button size="sm">Join Now</Button>
+              </Link>
+            </div>
           ) : (
-             <Link href="/booking/track/123">
-              <Button size="sm" variant="outline" className="border-primary text-primary hover:bg-primary/10 gap-2">
-                <MapPin size={16} />
-                Live Track
-              </Button>
-            </Link>
+             <div className="flex items-center gap-3">
+               <Link href="/booking/track/123">
+                <Button size="sm" variant="outline" className="border-primary text-primary hover:bg-primary/10 gap-2">
+                  <MapPin size={16} />
+                  Navigate
+                </Button>
+              </Link>
+              <Link href="/profile">
+                <Button size="icon" variant="ghost" className="rounded-full">
+                  <User size={20} />
+                </Button>
+              </Link>
+             </div>
           )}
         </div>
 
@@ -86,7 +98,15 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button className="w-full mt-2">Book Now</Button>
+            {!isLoggedIn ? (
+              <Link href="/register" onClick={() => setIsOpen(false)}>
+                <Button className="w-full mt-2">Get Started</Button>
+              </Link>
+            ) : (
+              <Link href="/profile" onClick={() => setIsOpen(false)}>
+                <Button variant="outline" className="w-full">Profile</Button>
+              </Link>
+            )}
           </div>
         </div>
       )}
