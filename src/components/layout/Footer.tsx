@@ -22,32 +22,32 @@ export function Footer() {
             <span className="font-bold text-xl tracking-tight">GroomGlow</span>
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Premium unisex grooming and beauty services delivered to your doorstep. Luxury redefined for the modern individual.
+            Premium luxury salon providing world-class grooming and beauty services. Experience transformation at our elite locations.
           </p>
         </div>
         
         <div>
-          <h4 className="font-semibold mb-4">Services</h4>
+          <h4 className="font-semibold mb-4">Our Salon</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/services" className="hover:text-primary">Hair Styling</Link></li>
-            <li><Link href="/services" className="hover:text-primary">Facials & Spa</Link></li>
-            <li><Link href="/services" className="hover:text-primary">Bridal Packages</Link></li>
-            <li><Link href="/services" className="hover:text-primary">Men's Grooming</Link></li>
+            <li><Link href="/services" className="hover:text-primary">Hair Artistry</Link></li>
+            <li><Link href="/services" className="hover:text-primary">Skin Therapies</Link></li>
+            <li><Link href="/services" className="hover:text-primary">Bridal Lounges</Link></li>
+            <li><Link href="/services" className="hover:text-primary">Men's Executive Grooming</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-semibold mb-4">Support</h4>
+          <h4 className="font-semibold mb-4">Quick Links</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/faq" className="hover:text-primary">FAQ</Link></li>
-            <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
-            <li><Link href="/terms" className="hover:text-primary">Terms of Service</Link></li>
-            <li><Link href="/privacy" className="hover:text-primary">Privacy Policy</Link></li>
+            <li><Link href="/faq" className="hover:text-primary">Salon FAQ</Link></li>
+            <li><Link href="/contact" className="hover:text-primary">Contact Branches</Link></li>
+            <li><Link href="/terms" className="hover:text-primary">Booking Terms</Link></li>
+            <li><Link href="/privacy" className="hover:text-primary">Privacy</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-semibold mb-4">Follow Us</h4>
+          <h4 className="font-semibold mb-4">Connect</h4>
           <div className="flex gap-4">
             <a href="#" className="p-2 bg-background rounded-full hover:text-primary transition-colors"><Instagram size={20} /></a>
             <a href="#" className="p-2 bg-background rounded-full hover:text-primary transition-colors"><Twitter size={20} /></a>
@@ -56,8 +56,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-xs text-muted-foreground">
-        {year && <span>&copy; {year} GroomGlow. All rights reserved.</span>}
-        {!year && <span>&copy; GroomGlow. All rights reserved.</span>}
+        {year ? <span>&copy; {year} GroomGlow Salon. All rights reserved.</span> : <span>&copy; GroomGlow Salon.</span>}
       </div>
     </footer>
   )

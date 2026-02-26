@@ -6,15 +6,15 @@ import L from "leaflet"
 import { MapPin, Navigation } from "lucide-react"
 
 // Fix for default Leaflet icon issue
-const createCustomIcon = (color: string, iconType: 'user' | 'beautician') => {
+const createCustomIcon = (color: string, iconType: 'user' | 'salon') => {
   return L.divIcon({
     html: `<div class="relative">
              <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-xl border-2 border-${color === 'teal' ? '[#14B8A6]' : '[#D97706]'}">
                <div class="${color === 'teal' ? 'text-[#14B8A6]' : 'text-[#D97706]'}">
-                 ${iconType === 'user' ? '👤' : '✂️'}
+                 ${iconType === 'user' ? '👤' : '🏢'}
                </div>
              </div>
-             ${iconType === 'beautician' ? `<div class="absolute inset-0 bg-primary/30 rounded-full animate-ping -z-10"></div>` : ''}
+             ${iconType === 'salon' ? `<div class="absolute inset-0 bg-primary/30 rounded-full animate-ping -z-10"></div>` : ''}
            </div>`,
     className: 'custom-leaflet-icon',
     iconSize: [40, 40],
@@ -47,7 +47,7 @@ export default function MapTracker({
 
   return (
     <MapContainer 
-      center={beauticianPos} 
+      center={customerPos} 
       zoom={15} 
       className="w-full h-full"
       zoomControl={false}
@@ -56,7 +56,7 @@ export default function MapTracker({
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
-      <ChangeView center={beauticianPos} />
+      <ChangeView center={customerPos} />
       
       {/* Route Path */}
       <Polyline 
@@ -67,14 +67,14 @@ export default function MapTracker({
         dashArray="10, 10" 
       />
 
-      {/* Customer Location */}
+      {/* User Location */}
       <Marker position={customerPos} icon={createCustomIcon('gold', 'user')}>
-        <Popup>You are here</Popup>
+        <Popup>Your current location</Popup>
       </Marker>
 
-      {/* Beautician Location */}
-      <Marker position={beauticianPos} icon={createCustomIcon('teal', 'beautician')}>
-        <Popup>Your stylist is on the way!</Popup>
+      {/* Salon Location */}
+      <Marker position={beauticianPos} icon={createCustomIcon('teal', 'salon')}>
+        <Popup>GroomGlow Salon Branch</Popup>
       </Marker>
     </MapContainer>
   )

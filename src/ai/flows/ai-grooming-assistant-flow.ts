@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI-powered grooming assistant that provides personalized tips, product recommendations, and service suggestions.
+ * @fileOverview An AI-powered grooming assistant that provides personalized tips, product recommendations, and salon service suggestions.
  *
  * - aiGroomingAssistant - A function that handles the AI grooming assistant process.
  * - AIGroomingAssistantInput - The input type for the aiGroomingAssistant function.
@@ -14,7 +14,7 @@ const AIGroomingAssistantInputSchema = z.object({
   userQuery: z
     .string()
     .describe(
-      'The user\'s question, preferences, or request for grooming advice.'
+      'The user\'s question, style preferences, or request for salon advice.'
     ),
 });
 export type AIGroomingAssistantInput = z.infer<
@@ -24,28 +24,28 @@ export type AIGroomingAssistantInput = z.infer<
 const AIGroomingAssistantOutputSchema = z.object({
   groomingTips: z
     .array(z.string())
-    .describe('A list of personalized grooming tips.'),
+    .describe('A list of personalized style and grooming tips.'),
   productRecommendations: z
     .array(
       z.object({
-        name: z.string().describe('The name of the recommended product.'),
+        name: z.string().describe('The name of the recommended retail product.'),
         description:
-          z.string().describe('A brief description of the product and its benefits.'),
+          z.string().describe('How the product enhances the user\'s look.'),
       })
     )
-    .describe('A list of product recommendations relevant to the user\'s query.'),
+    .describe('Professional products available for purchase at the salon.'),
   serviceSuggestions: z
     .array(
       z.object({
         name: z
           .string()
-          .describe('The name of a suggested GroomGlow service.'),
+          .describe('The name of a specific GroomGlow Salon service.'),
         description:
-          z.string().describe('A brief description of the service and its benefits.'),
+          z.string().describe('Why this service is perfect for the user\'s needs.'),
       })
     )
     .describe(
-      'A list of GroomGlow service suggestions that might interest the user.'
+      'Specific in-salon services that the user should book.'
     ),
 });
 export type AIGroomingAssistantOutput = z.infer<
@@ -62,14 +62,14 @@ const groomingAssistantPrompt = ai.definePrompt({
   name: 'groomingAssistantPrompt',
   input: {schema: AIGroomingAssistantInputSchema},
   output: {schema: AIGroomingAssistantOutputSchema},
-  prompt: `You are an expert grooming and beauty assistant for 'GroomGlow', a premium at-home grooming & beauty services booking app. Your goal is to provide personalized and helpful advice to users.
+  prompt: `You are an elite style consultant for 'GroomGlow', a premium luxury salon. Your goal is to provide expert beauty and grooming advice and recommend in-salon appointments.
 
 Based on the user's query, provide:
-1.  **Personalized Grooming Tips:** Offer actionable advice.
-2.  **Product Recommendations:** Suggest relevant grooming or beauty products. Include product name and a brief description.
-3.  **Service Suggestions:** Recommend specific services available through the GroomGlow app. Include service name and a brief description.
+1.  **Expert Grooming Tips:** Actionable advice they can use today.
+2.  **Product Recommendations:** Suggest professional-grade products we carry at the salon.
+3.  **Salon Service Suggestions:** Recommend specific treatments available at our branches (e.g., Luxury Haircut, HydraFacial, Spa Massage).
 
-Be creative, informative, and encouraging. Focus on solutions and insights that enhance the user's beauty and grooming routine. Ensure all responses are formatted as a JSON object matching the output schema provided.
+Be sophisticated, professional, and helpful. Always encourage visiting the salon for the best results.
 
 User Query: {{{userQuery}}}`,
 });

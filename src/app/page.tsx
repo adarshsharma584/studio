@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { motion } from "framer-motion"
-import { Scissors, Star, Clock, ShieldCheck, ArrowRight, Sparkles } from "lucide-react"
+import { Scissors, Star, Clock, ShieldCheck, ArrowRight, Sparkles, MapPin } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
@@ -28,7 +28,7 @@ export default function Home() {
           {heroImg?.imageUrl && (
             <Image 
               src={heroImg.imageUrl} 
-              alt={heroImg.description || "Premium Grooming"} 
+              alt={heroImg.description || "Luxury Salon Experience"} 
               fill 
               className="object-cover opacity-30 scale-105"
               priority
@@ -45,25 +45,25 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary text-sm font-semibold mb-6">
-              REDEFINING LUXURY AT HOME
+              PREMIUM SALON EXPERIENCE
             </span>
             <h1 className="text-5xl md:text-7xl font-headline font-bold mb-6 tracking-tight">
-              Unisex Grooming <br />
-              <span className="text-primary italic">At Your Doorstep</span>
+              Elite Grooming <br />
+              <span className="text-primary italic">In Our Luxury Salon</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-              Professional beauticians and grooming experts ready to transform your look in the comfort of your home.
+              Book an appointment with world-class stylists and beauty experts at our state-of-the-art facilities.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/services">
                 <Button size="lg" className="h-14 px-8 text-lg rounded-full font-semibold shadow-xl shadow-primary/20 bg-accent hover:bg-accent/90">
-                  Book a Service
+                  Book Appointment
                 </Button>
               </Link>
               <Link href="/assistant">
                 <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full font-semibold border-primary text-primary hover:bg-primary/10 gap-2">
                   <Sparkles size={20} />
-                  AI Recommendations
+                  AI Style Consultant
                 </Button>
               </Link>
             </div>
@@ -75,11 +75,11 @@ export default function Home() {
       <section className="container mx-auto px-4">
         <div className="flex justify-between items-end mb-10">
           <div>
-            <h2 className="text-3xl font-bold font-headline mb-2">Popular Categories</h2>
-            <p className="text-muted-foreground">Expert services tailored just for you</p>
+            <h2 className="text-3xl font-bold font-headline mb-2">Our Specialties</h2>
+            <p className="text-muted-foreground">Tailored treatments in a relaxing atmosphere</p>
           </div>
           <Link href="/services" className="text-primary hover:underline flex items-center gap-1 font-medium">
-            View All <ArrowRight size={16} />
+            Browse All <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -123,8 +123,8 @@ export default function Home() {
       <section className="bg-secondary/30 py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold font-headline mb-4">The GroomGlow Experience</h2>
-            <p className="text-muted-foreground">We bring the salon to you with zero compromises on quality, hygiene, or style.</p>
+            <h2 className="text-3xl font-bold font-headline mb-4">The GroomGlow Standard</h2>
+            <p className="text-muted-foreground">Experience luxury where every detail is designed for your comfort and aesthetic satisfaction.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
@@ -132,22 +132,22 @@ export default function Home() {
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
                 <ShieldCheck size={32} />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Vetted Professionals</h3>
-              <p className="text-muted-foreground text-sm">Every expert undergoes rigorous background checks and quality training.</p>
+              <h3 className="text-xl font-semibold mb-3">Sterilized Stations</h3>
+              <p className="text-muted-foreground text-sm">We maintain hospital-grade sanitation protocols for every station and tool.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6">
                 <Star size={32} />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Premium Products</h3>
-              <p className="text-muted-foreground text-sm">We only use top-tier, certified beauty and grooming products for every session.</p>
+              <h3 className="text-xl font-semibold mb-3">Award-Winning Stylists</h3>
+              <p className="text-muted-foreground text-sm">Our team consists of industry experts trained in the latest global trends.</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <Clock size={32} />
+                <MapPin size={32} />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Flexible Scheduling</h3>
-              <p className="text-muted-foreground text-sm">Book as early as 2 hours in advance or schedule for future dates.</p>
+              <h3 className="text-xl font-semibold mb-3">Prime Locations</h3>
+              <p className="text-muted-foreground text-sm">Find us in the heart of the city with convenient parking and premium amenities.</p>
             </div>
           </div>
         </div>

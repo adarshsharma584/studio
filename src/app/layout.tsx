@@ -5,8 +5,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'GroomGlow | Premium At-Home Grooming & Beauty',
-  description: 'Book professional grooming and beauty services at your doorstep.',
+  title: 'GroomGlow | Luxury Salon Appointment Booking',
+  description: 'Experience professional grooming and beauty at our premium salon locations.',
 };
 
 export default function RootLayout({
