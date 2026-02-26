@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Diverse group of people enjoying premium grooming services",
+      "imageUrl": "https://picsum.photos/seed/groomglow-hero/1200/600",
+      "imageHint": "grooming beauty"
+    },
+    {
+      "id": "service-haircut",
+      "description": "Professional haircut service",
+      "imageUrl": "https://picsum.photos/seed/groomglow-hair/400/300",
+      "imageHint": "haircut styling"
+    },
+    {
+      "id": "service-massage",
+      "description": "Relaxing massage therapy",
+      "imageUrl": "https://picsum.photos/seed/groomglow-massage/400/300",
+      "imageHint": "massage relaxation"
+    },
+    {
+      "id": "service-bridal",
+      "description": "Elegant bridal makeup",
+      "imageUrl": "https://picsum.photos/seed/groomglow-bridal/400/300",
+      "imageHint": "makeup wedding"
+    },
+    {
+      "id": "service-facial",
+      "description": "Rejuvenating facial treatment",
+      "imageUrl": "https://picsum.photos/seed/groomglow-facial/400/300",
+      "imageHint": "facial skincare"
+    },
+    {
+      "id": "avatar-beautician",
+      "description": "Professional beautician portrait",
+      "imageUrl": "https://picsum.photos/seed/beautician-1/200/200",
+      "imageHint": "beautician portrait"
+    }
+  ]
+}
